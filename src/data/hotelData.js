@@ -13,7 +13,7 @@ export const hotelInfo = {
   taxNote: "Taxes as applicable by law",
   googleRating: "4.5",
   reviewCount: "480+",
-  googleMapsUrl: "https://maps.google.com/?q=Kakkanad+Civil+Station+Kochi+Kerala",
+  googleMapsUrl: "https://www.google.com/maps/place/Gino+Tourist+Home/@10.0290537,76.3423798,15z/data=!4m9!3m8!1s0x3b080c8a64324037:0x5def2ec1d347ff3!5m2!4m1!1i2!8m2!3d10.0216846!4d76.3476906!16s%2Fg%2F11c6r22lhl?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   nearbyPoints: [
     { name: "Kakkanad Civil Station & Collectorate", distance: "2 mins (400 m)" },
     { name: "InfoPark Kochi Phase 1 & 2", distance: "6 mins (2.4 km)" },
