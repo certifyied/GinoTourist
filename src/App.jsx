@@ -1,7 +1,8 @@
+
 import React, { useState } from 'react';
+
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import BookingBar from './components/BookingBar';
 import WelcomeStory from './components/WelcomeStory';
 import AmenitiesShowcase from './components/AmenitiesShowcase';
 import RoomsSection from './components/RoomsSection';
@@ -14,6 +15,7 @@ import CtaBanner from './components/CtaBanner';
 import Footer from './components/Footer';
 import RoomModal from './components/RoomModal';
 import BookingModal from './components/BookingModal';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 export default function App() {
   const [selectedRoom, setSelectedRoom] = useState(null);
@@ -23,7 +25,9 @@ export default function App() {
 
   const handleOpenBooking = (roomId = null, dates = null) => {
     setBookingRoomId(roomId);
+
     if (dates) setBookingDates(dates);
+
     setBookingOpen(true);
   };
 
@@ -35,57 +39,76 @@ export default function App() {
 
   const handleCheckAvailability = (searchParams) => {
     setBookingRoomId(searchParams.roomId);
+
     setBookingDates({
       checkIn: searchParams.checkIn,
       checkOut: searchParams.checkOut,
       guests: searchParams.guests,
     });
+
     setBookingOpen(true);
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1E251E] font-sans">
-      {/* Floating Pill Navigation */}
+
+      {/* Navbar */}
       <Navbar onOpenBooking={() => handleOpenBooking()} />
 
+      {/* Floating WhatsApp Button */}
+      <FloatingWhatsApp />
+
       <main className="flex-1">
-        {/* Scenic Framed Hero */}
-        <Hero onOpenBooking={() => handleOpenBooking()} />
 
-        {/* Floating Reservation Search Pill Bar */}
-        <BookingBar onCheckAvailability={handleCheckAvailability} />
+        {/* Hero */}
+        <Hero
+          onCheckAvailability={handleCheckAvailability}
+          onOpenBooking={() => handleOpenBooking()}
+        />
 
-        {/* Two-Column Heritage Welcome Story */}
+        {/* Welcome Story */}
         <WelcomeStory onOpenBooking={() => handleOpenBooking()} />
-        {/* Accommodations Grid with Authentic Photos & Direct Rates */}
-        <RoomsSection onSelectRoom={(room) => setSelectedRoom(room)} />
 
-        {/* Essential Amenities & Hotel Facilities */}
-        <AmenitiesShowcase onOpenBooking={() => handleOpenBooking()} />
+        {/* Accommodations */}
+        <RoomsSection
+          onSelectRoom={(room) => setSelectedRoom(room)}
+        />
 
-        {/* Restaurant & Dining Experience */}
-        <DiningSection onOpenBooking={(type) => handleOpenBooking(type)} />
+        {/* Amenities */}
+        <AmenitiesShowcase
+          onOpenBooking={() => handleOpenBooking()}
+        />
 
-        {/* Conference & Banquet Meeting Facilities */}
-        <BanquetsSection onOpenBooking={(type) => handleOpenBooking(type)} />
+        {/* Restaurant & Dining */}
+        <DiningSection
+          onOpenBooking={(type) => handleOpenBooking(type)}
+        />
 
-        {/* Visual Journey Gallery with Category Filters */}
+        {/* Banquets & Conferences */}
+        <BanquetsSection
+          onOpenBooking={(type) => handleOpenBooking(type)}
+        />
+
+        {/* Gallery */}
         <GallerySection />
 
-        {/* Google 5-Star Reviews & Verified Testimonials Carousel */}
+        {/* Reviews */}
         <ReviewsSection />
 
-        {/* Frequently Asked Questions Accordion */}
+        {/* Frequently Asked Questions */}
         <FaqSection />
 
-        {/* Atmospheric Call-to-Action Banner */}
-        <CtaBanner onOpenBooking={() => handleOpenBooking()} />
+        {/* Call to Action */}
+        <CtaBanner
+          onOpenBooking={() => handleOpenBooking()}
+        />
+
       </main>
 
-      {/* Comprehensive Footer */}
+      {/* Footer */}
       <Footer />
 
-      {/* Detailed Room Inspection Modal */}
+      {/* Room Details Modal */}
       {selectedRoom && (
         <RoomModal
           room={selectedRoom}
@@ -97,7 +120,7 @@ export default function App() {
         />
       )}
 
-      {/* Interactive Booking Reservation Modal */}
+      {/* Booking Modal */}
       {bookingOpen && (
         <BookingModal
           initialRoomId={bookingRoomId}
@@ -105,6 +128,7 @@ export default function App() {
           onClose={handleCloseBooking}
         />
       )}
+
     </div>
   );
 }
