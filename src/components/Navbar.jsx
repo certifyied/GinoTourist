@@ -38,33 +38,27 @@ export default function Navbar({ onOpenBooking }) {
     <>
       <header className="fixed top-3 left-0 right-0 z-50 px-3 transition-all duration-300 sm:top-5 sm:px-6">
         <div
-          className={`mx-auto flex max-w-6xl items-center justify-between rounded-[15px] border px-4 py-3 transition-all duration-300 sm:px-6 ${
+          className={`mx-auto flex max-w-6xl items-center justify-between rounded-[15px] border px-3 py-2 transition-all duration-300 sm:px-5 ${
             scrolled
               ? 'border-[#E3DCCE] bg-white/95 shadow-lg backdrop-blur-md'
               : 'border-[#E7E0D3] bg-[#FAF7F2]/95 shadow-sm backdrop-blur-md'
           }`}
         >
-          {/* BRAND LOGO */}
-          <a href="#hero" className="group flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-moss-700 text-white shadow-sm transition-colors group-hover:bg-moss-800">
-              <span className="font-editorial text-lg font-bold tracking-tight">
-                G
-              </span>
-            </div>
-
-            <div className="flex flex-col">
-              <span className="font-editorial text-lg font-bold tracking-tight text-moss-900 transition-colors group-hover:text-moss-700 sm:text-xl">
-                {hotelInfo.name}
-              </span>
-
-              <span className="-mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-brass-600">
-                Kakkanad, Kochi
-              </span>
-            </div>
+          {/* OFFICIAL BRAND LOGO */}
+          <a
+            href="#hero"
+            aria-label="Gino Tourist Home - Home"
+            className="flex shrink-0 items-center"
+          >
+            <img
+              src="\images\gino_logo_horizontal_gold.png"  
+              alt="Gino Tourist Home - Stay Relaxed. Feel at Home."
+              className="h-18 w-32 object-contain transition-transform duration-300 hover:scale-105 sm:h-20 sm:w-60"
+            />
           </a>
 
           {/* DESKTOP NAVIGATION */}
-          <nav className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider text-neutral-700 md:flex lg:gap-8">
+          <nav className="hidden items-center gap-5 text-xs font-semibold uppercase tracking-wider text-neutral-700 md:flex lg:gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -127,14 +121,12 @@ export default function Navbar({ onOpenBooking }) {
             className="absolute left-4 right-4 top-20 space-y-4 rounded-[15px] border border-[#E3DCCE] bg-[#FAF7F2] p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
-              <span className="font-editorial text-lg font-bold text-moss-900">
-                {hotelInfo.name}
-              </span>
-
-              <span className="text-xs font-semibold uppercase tracking-wider text-brass-600">
-                Kakkanad
-              </span>
+            <div className="flex items-center justify-center border-b border-neutral-200 pb-3">
+              <img
+                src="\images\gino_logo1.png"
+                alt="Gino Tourist Home"
+                className="h-24 w-40 object-contain"
+              />
             </div>
 
             <nav className="flex flex-col space-y-3">

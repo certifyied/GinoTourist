@@ -63,7 +63,7 @@ export default function RoomsSection({ onSelectRoom }) {
         </div>
 
         {/* ROOM CARDS */}
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3 lg:gap-8">
           {roomCategories.map((room, index) => (
             <article
               key={room.id}
